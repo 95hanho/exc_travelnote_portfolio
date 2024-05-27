@@ -1,0 +1,30 @@
+.mynote-answer_wrap .bt-view_block {
+  overflow: hidden;
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: none;
+  border: 0 none;
+  z-index: 1;
+  color: transparent;
+  text-indent: -9999px;
+  cursor: pointer;
+}
+.mynote-question_list .bt-view_block {
+  overflow: hidden;
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: none;
+  border: 0 none;
+  z-index: 1;
+  color: transparent;
+  text-indent: -9999px;
+  cursor: pointer;
+}
