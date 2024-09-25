@@ -1,11 +1,8 @@
 <script>
   import { onDestroy, onMount } from "svelte";
-  import { useUser } from "../compositions/user";
+  import { uiLogin, initLogin, login, pwdSend, pwdChange } from "../compositions/user";
   import { replace, push, querystring } from 'svelte-spa-router';
   import { loginStore, company } from "~/store/login";
-
-    // 컴포지션api
-  const { uiLogin, initLogin, login, pwdSend, pwdChange } = useUser();
 
   // 파라미터 객체
   export let params = {};

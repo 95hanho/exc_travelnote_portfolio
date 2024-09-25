@@ -1,10 +1,8 @@
 <script>
-  import { useTravel } from "../compositions/travel";
+  import { initTravelNote } from "../compositions/travel";
   import { company } from '../store/login';
   import { link, push } from 'svelte-spa-router';
   import Loding from "../components/loding.svelte";
-
-  const { uiTravel, initTravelNote, weekChange } = useTravel();
 
   // 파라미터 객체
   export let params = {};

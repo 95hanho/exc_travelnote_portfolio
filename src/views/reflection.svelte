@@ -1,11 +1,9 @@
 <script>
 	import { content, status, sc_idx } from './../store/modal.js';
-  import { useReflection } from "../compositions/reflection";
+  import { initReflection } from "../compositions/reflection";
   import { company } from '../store/login';
   import Loding from "../components/loding.svelte";
   import RefectionInner from '../components/refectionInner.svelte';
-
-  const { initReflection } = useReflection();
 
   let reflectList = [];
   let todayInfo = null;

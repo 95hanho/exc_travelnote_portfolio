@@ -2,9 +2,8 @@
 	import { menu, top_title, top_title_strong } from '~/store/menu';
   import { loginStore, company } from "~/store/login";
   import { push, link, location } from 'svelte-spa-router';
-  import { useMenu } from '../compositions/common';
+  import { uiMenu } from '../compositions/common';
 
-  const { uiMenu } = useMenu();
 
   let backUrlstr = '';
 

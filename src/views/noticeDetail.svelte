@@ -2,13 +2,11 @@
 	import { company } from './../store/login.js';
 	import { location, push } from 'svelte-spa-router';
     import { onDestroy, onMount } from "svelte";
-    import { useNotice } from '../compositions/notice';
+    import { initNoticeDetail } from '../compositions/notice';
     import Loding from "../components/loding.svelte";
     import exampleImage from '~/assets/images/intro_background.jpg';
 
     export let params = {};
-
-    const { initNoticeDetail } = useNotice();
 
   let noticeFnc = null;
   $: {

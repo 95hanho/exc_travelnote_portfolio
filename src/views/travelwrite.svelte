@@ -2,15 +2,13 @@
 	import { content, sc_id, status, sc_idx, innerFile, limit } from './../store/modal.js';
     import { link } from 'svelte-spa-router';
     import { onMount, onDestroy } from "svelte";
-    import { useTravel } from "../compositions/travel";
+    import { uiTravel, initTravelWrite, saveTravel, saveTravelImg } from "../compositions/travel";
     import { company } from './../store/login.js';
     import '../assets/css/swiper.css';
     import Loding from "../components/loding.svelte";
 
     // 파라미터 객체
     export let params = {};
-
-    const { uiTravel, initTravelWrite, saveTravel, saveTravelImg } = useTravel();
 
     let program_title = '';
     let program_sub_title = '';

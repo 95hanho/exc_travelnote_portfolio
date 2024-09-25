@@ -1,8 +1,6 @@
 <script>
 	import { content, sc_id, sc_datetime, sc_idx } from './../store/modal.js';
-    import { useReflection } from "../compositions/reflection";
-
-    const { uiReflect } = useReflection();
+    import { uiReflect } from "../compositions/reflection";
 
     export let reflect = {};
     export let reflectIndex = -1;

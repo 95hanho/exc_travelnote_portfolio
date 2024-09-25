@@ -1,12 +1,9 @@
 <script>
 	  import { company } from './../store/login.js';
     import { location } from "svelte-spa-router";
-    import { useTravel } from "../compositions/travel";
-    import { useReflection } from "../compositions/reflection";
+    import { uiTravel } from "../compositions/travel";
+    import { uiReflect, saveReflect } from "../compositions/reflection";
     import { content, sc_id, sc_datetime, status, innerFile, limit } from "../store/modal";
-
-    const { uiTravel } = useTravel();
-    const { uiReflect, saveReflect } = useReflection();
 
     $: curDate = new Date($sc_datetime);
     $: dateObj = {

@@ -1,14 +1,13 @@
 import $ from "jquery";
+import $api from "../axios";
 
-export const useMenu = () => {
-  const uiMenu = {
-    open() {
-      $("body").addClass("menu_on");
-    },
-    close() {
-      $("body").removeClass("menu_on");
-    },
-  };
-
-  return { uiMenu };
+export const uiMenu = {
+	open() {
+		$("body").addClass("menu_on");
+	},
+	close() {
+		$("body").removeClass("menu_on");
+	},
 };
+
+export const getProgramImage = (companyId) => $api.get(`/api/v1/program/${companyId}`);

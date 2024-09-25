@@ -1,14 +1,12 @@
 <script>
 	import { company } from './../store/login.js';
-  import { useNotice } from '../compositions/notice';
+  import { initNotice } from '../compositions/notice';
   import Loding from '../components/loding.svelte';
   import { push, replace } from 'svelte-spa-router';
 
     export let params = {};
 
     let noticeFnc = null;
-
-    const { initNotice } = useNotice();
 
     let totalPage = 1;
 

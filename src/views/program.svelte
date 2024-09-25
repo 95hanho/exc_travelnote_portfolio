@@ -1,6 +1,10 @@
 <script>
 	import { link } from 'svelte-spa-router';
   import image1 from '~/assets/images/travelnote_intro.png'
+	import { company } from '../store/login';
+	import { getProgramImage } from '../compositions/common';
+
+  let programImageAwait = getProgramImage($company.id);
 </script>
 
 <main id="brandContent">
@@ -11,7 +15,13 @@
         <li>
           <div class="cont--box">
             <a use:link href="/travelnote">
-              <img src={image1} alt="">
+              {#await programImageAwait then { data }}
+              {#if data.data.program_detail_img_url}
+              <img src={data.data.program_detail_img_url} alt="">
+              {:else}
+              <h4>사진 없음...</h4>
+              {/if}
+              {/await }
             </a>
           </div>
         </li>

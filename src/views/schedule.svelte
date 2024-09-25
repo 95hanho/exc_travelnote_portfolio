@@ -1,10 +1,8 @@
 <script>
-    import { useSchedule } from '../compositions/schedule.js';
-    import { onMount } from "svelte";
+    import { initSchedule, getScheduls } from '../compositions/schedule.js';
     import { company } from '../store/login.js'
   import Loding from '../components/loding.svelte';
 
-  const { uiSchedule, initSchedule, getScheduls } = useSchedule();
 
   let dateList = [];
   let scheduleObj = {};
