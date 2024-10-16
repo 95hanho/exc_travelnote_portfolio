@@ -1,65 +1,101 @@
 import { writable } from "svelte/store";
 import { cookies } from "../cookie";
 import $api from "../axios";
+import { replace } from "svelte-spa-router";
 
 export const loginStore = create_login();
 export const company = create_company();
 
 function create_login() {
-  const { set, subscribe, update } = writable(false);
+	const { set, subscribe, update } = writable(false);
 
-  const loginOn = (value) => {
-    cookies.set("access_token", value.access_token, 60 * 60);
-    cookies.set("refresh_token", value.refresh_token, 60 * 60 * 3);
-    cookies.set("loginOn", "on");
-    set(true);
-  };
+	const loginOn = (value) => {
+		cookies.set("access_token", value.access_token, 60 * 60);
+		cookies.set("refresh_token", value.refresh_token, 60 * 60 * 3);
+		set(true);
+	};
 
-  const retokenExtend = (value) => {
-    cookies.set("access_token", value.access_token, 60 * 60);
-    cookies.set("refresh_token", value.refresh_token, 60 * 60 * 3);
-  };
+	const retokenExtend = (value) => {
+		cookies.set("access_token", value.access_token, 60 * 60);
+		cookies.set("refresh_token", value.refresh_token, 60 * 60 * 3);
+	};
 
-  const logout = () => {
-    alert("로그아웃 되었습니다.");
-    cookies.remove("access_token");
-    cookies.remove("refresh_token");
-    cookies.remove("loginOn");
-    set(false);
-  };
+	const logout = () => {
+		alert("로그아웃 되었습니다.");
+		cookies.remove("access_token");
+		cookies.remove("refresh_token");
+		set(false);
+	};
 
-  const reToken = async (in_refreshToken) => {
-    const formData = new FormData();
-    formData.append("refresh_token", in_refreshToken);
-    const url_form_data = new URLSearchParams(formData);
-    await $api
-      .post("/api/v1/auth/re-generator/refresh/token", url_form_data)
-      .then((res) => {
-        retokenExtend({
-          access_token: res.data.access_token,
-          refresh_token: res.data.refresh_token,
-        });
-      });
-  };
+	const getAtoken = () => cookies.get("access_token");
+	const getRtoken = () => cookies.get("refresh_token");
 
-  return { loginOn, logout, reToken, subscribe, set, update };
+	let refreshIng = false;
+	const tokenCheck = async () => {
+		const aToken = getAtoken();
+		const rToken = getRtoken();
+		let lOn = false;
+		subscribe((val) => {
+			lOn = val;
+		});
+		if (lOn) {
+			if (!rToken) {
+				// 로그아웃시키기
+				logout();
+				company.subscribe((v) => {
+					replace(`/login/${v.url}`);
+				});
+			} else if (!aToken && rToken) {
+				if (!refreshIng) {
+					refreshIng = true;
+					const formData = new FormData();
+					formData.append("refresh_token", rToken);
+					const url_form_data = new URLSearchParams(formData);
+					await $api
+						.post("/api/v1/auth/re-generator/refresh/token", url_form_data)
+						.then((res) => {
+							if (res.data.response_code == 200) {
+								retokenExtend({
+									access_token: res.data.access_token,
+									refresh_token: res.data.refresh_token,
+								});
+							}
+						})
+						.catch((err) => {
+							logout();
+							company.subscribe((v) => {
+								replace(`/login/${v.url}`);
+							});
+						});
+					refreshIng = false;
+				}
+			}
+		} else {
+			alert("로그아웃 되었습니다.");
+			company.subscribe((v) => {
+				replace(`/login/${v.url}`);
+			});
+		}
+	};
+
+	return { loginOn, logout, tokenCheck, getAtoken, getRtoken, subscribe, set, update };
 }
 
 function create_company() {
-  const { set, subscribe, update } = writable({
-    url: "",
-    id: "",
-  });
+	const { set, subscribe, update } = writable({
+		url: "",
+		id: "",
+	});
 
-  const init = (value) => {
-    localStorage.setItem("company", JSON.stringify(value));
-    set(value);
-  };
+	const init = (value) => {
+		localStorage.setItem("company", JSON.stringify(value));
+		set(value);
+	};
 
-  return {
-    init,
-    subscribe,
-    set,
-    update,
-  };
+	return {
+		init,
+		subscribe,
+		set,
+		update,
+	};
 }

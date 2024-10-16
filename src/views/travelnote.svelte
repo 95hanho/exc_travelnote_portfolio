@@ -3,6 +3,7 @@
   import { company } from '../store/login';
   import { link, push } from 'svelte-spa-router';
   import Loding from "../components/loding.svelte";
+	import { onMount } from "svelte";
 
   // 파라미터 객체
   export let params = {};
@@ -12,13 +13,17 @@
   let weekList = [];
 
 
-    let initResult = initTravelNote($company.id);
-    initResult.then((data) => {
-        if(data.response_code === 200) {
-            weekCount = data.list.length;
-            weekList = data.list;
-        }
-    })
+    let initResult;
+
+    onMount(() => {
+        initResult = initTravelNote($company.id).then((data) => {
+            if(data.response_code === 200) {
+                weekCount = data.list.length;
+                weekList = data.list;
+            }
+            return data;
+        })
+    });
 </script>
 
 <main id="brandContent">
@@ -29,8 +34,9 @@
             <Loding />
         </div>
         {:then initResult} 
+        {#if initResult}
             {#if initResult.response_code !== 200}
-        <h1 style="text-align: center;">준비중...</h1>
+            <h1 style="text-align: center;">준비중...</h1>
             {:else}
         <div class="mynote-tab_warp">
             <div class="tab-list_wrap col_4" role="tablist" aria-label="travel-note">
@@ -65,6 +71,7 @@
             {/each}
         </div>
             {/if}
+        {/if}
         {/await}
     </div>
 </main>

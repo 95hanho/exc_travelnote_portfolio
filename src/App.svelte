@@ -9,6 +9,11 @@
   import Modal from './components/modal.svelte';
   import './assets/js/init';
 
+
+  if(loginStore.getRtoken()) {
+    loginStore.set(true);
+  }
+
   // 회사 정보있고, 로그인돼있고, 메뉴없을 때 다시 받아오기
   $: if($company.id && $loginStore && !$menu) {
     menu.initMenu($company.id);

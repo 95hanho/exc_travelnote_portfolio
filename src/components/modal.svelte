@@ -1,9 +1,9 @@
 <script>
-	  import { company } from './../store/login.js';
     import { location } from "svelte-spa-router";
     import { uiTravel } from "../compositions/travel";
-    import { uiReflect, saveReflect } from "../compositions/reflection";
-    import { content, sc_id, sc_datetime, status, innerFile, limit } from "../store/modal";
+    import { content, sc_datetime, status, innerFile, limit, sc_id } from "../store/modal";
+	import { company } from "../store/login";
+	import { saveReflect, uiReflect } from "../compositions/reflection";
 
     $: curDate = new Date($sc_datetime);
     $: dateObj = {
@@ -12,16 +12,25 @@
       day:changeDay(curDate.getDay()),
       date: curDate.getDate(),
     };
-    $: if($status === 'imgOpen') {
-      document.getElementById('preview').src = $content;
-      if(!$content) document.getElementsByClassName('frame_g')[0].className = 'frame_g';
-      
-      innerFile.set(null);
-      status.set('');
-    } else if($status=== 'textOpen') {
-      alertOn = false;
-      enterLeng = $content.match(/\n/g) ? $content.match(/\n/g).length : 0;
-      limitCount = $limit === 1000 ? 10 : 4;
+
+    let contentTxt = "";
+    let contentImg = "";
+
+    $: if($status) {
+        if($status === 'imgOpen') {
+            contentImg = $content;
+            document.getElementById('preview').src = contentImg;
+            if(!contentImg) document.getElementsByClassName('frame_g')[0].className = 'frame_g';
+            innerFile.set(null);
+            status.set('');
+        } else if($status === 'textOpen') {
+            alertOn = false;
+            contentTxt = $content;
+            // enterLeng = $content.match(/\n/g) ? $content.match(/\n/g).length : 0;
+            enterLeng = contentTxt.match(/\n/g) ? contentTxt.match(/\n/g).length : 0;
+            limitCount = $limit === 1000 ? 10 : 4;
+            status.set('');
+        }
     }
 
     let fileBtn = null;
@@ -36,14 +45,14 @@
         if (target.files && target.files[0]) {
             let reader = new FileReader();
             reader.onload = function(e) {
-            content.set(e.target.result);
+            contentImg = e.target.result; 
             // document.getElementById('preview').src = e.target.result;
             document.getElementsByClassName('frame_g')[0].className = 'frame_g on';
             };
             reader.readAsDataURL(target.files[0]);
             innerFile.set(target.files[0]);
         } else {
-            content.set('');
+            contentImg = '';
             // document.getElementById('preview').src = "";
             document.getElementsByClassName('frame_g')[0].className = 'frame_g';
             innerFile.set(null);
@@ -64,10 +73,11 @@
 
     let lineLimit = true;
     const lineLimit_calc = () => {
-      enterLeng = $content.match(/\n/g) ? $content.match(/\n/g).length : 0;
-      if(enterLeng <= limitCount) lineLimit = true;
-      else lineLimit = false;
+        enterLeng = contentTxt.match(/\n/g) ? contentTxt.match(/\n/g).length : 0;
+        if(enterLeng <= limitCount) lineLimit = true;
+        else lineLimit = false;
     }
+
 </script>
 
 {#if $location.startsWith('/travelnote')}
@@ -76,14 +86,14 @@
     <div class="wrap-layer-popup-title" tabindex="0">
       <div class="popup-center-title popup-travel-title">
         {#if $status === 'textOpen' && $limit !== 0}
-        <h3>글자제한) 엔터:{enterLeng}/{limitCount}, 텍스트:{`${$content.length}/${$limit}`}</h3>
+        <h3>글자제한) 엔터:{enterLeng}/{limitCount}, 텍스트:{`${contentTxt.length}/${$limit}`}</h3>
         {/if}
       </div>
     </div>
     <div class="layer-popup-contents">
       <div class="inner popup-travel-inner">
         <textarea placeholder="입력해주세요."
-        bind:value={$content} 
+        bind:value={contentTxt}
         on:keyup={lineLimit_calc} 
         on:keydown={lineLimit_calc}
           rows={$limit === 1000 ? 10 : 4}></textarea>
@@ -97,12 +107,12 @@
               aria-haspopup="dialog" 
               data-popup="lyNoteWrite2"
               on:click={() => {
-                $content = $content.trim();
+                $content = contentTxt.trim();
                 setTimeout(() => {
                   lineLimit_calc();
                   if(!lineLimit) {
                     return;
-                  } else if($limit !== 0 && $content.length > $limit) {
+                  } else if($limit !== 0 && contentTxt.length > $limit) {
                     alertOn = true;
                   } else {
                     status.set("save");
@@ -126,14 +136,13 @@
   <div class="inner-layer-popup">
     <div class="wrap-layer-popup-title" tabindex="0">
       <div class="popup-center-title popup-travel-title">
-        <!-- <h1><i class="ico_comm">글쓰기</i></h1> -->
       </div>
     </div>
     <div class="layer-popup-contents">
       <div class="inner popup-travel-inner">
         <div class="photo-upload--wrap">
             <!-- 사진이 없을 경우 { -->
-            {#if !$content}
+            {#if !contentImg}
             <p class="notice_txt">{$innerFile ? "등록된 사진" :"사진을 등록해주세요."}</p>
             <div class="frame_g">
                 <i class="ico_camera"></i>
@@ -149,7 +158,7 @@
                   readURL(e);
                 }}> -->
                 <div class="photo">
-                  <img id="preview" src={$content} alt="">
+                  <img id="preview" src={contentImg} alt="">
                 </div>
             </div>
             {:else}
@@ -169,7 +178,7 @@
                   readURL(e);
                 }}> -->
                 <div class="photo">
-                  <img id="preview" src={$content} alt="등록된사진">
+                  <img id="preview" src={contentImg} alt="등록된사진">
                 </div>
             </div>
             {/if}
@@ -179,7 +188,7 @@
     <div class="layer-popup-bottom popup-travel-tail">
       <button class="btn_medium ty_gray" 
       on:click={() => {
-        if(!$content) {
+        if(!contentImg) {
           fileBtn.click();
         } else {
           fileBtn2.click();
@@ -223,13 +232,13 @@
           </div>
         </div>
         <div class="layer-popup-bottom popup-travel-tail single">
-          <button class="btn_medium ty_sky" popup-close="lyReflection1" popup-close-all="true"
+          <button class="btn_medium ty_sky"
           on:click={() => {
             saveReflect($content, $sc_id, $company.id);
             uiReflect.popClose();
             }}><i class="ico_comm ico_talk"></i>저장</button>
         </div>
-        <button class="btn-layer-close" popup-close="lyReflection1"
+        <button class="btn-layer-close"
         on:click={() => {
           uiReflect.popClose();
           status.set("");
