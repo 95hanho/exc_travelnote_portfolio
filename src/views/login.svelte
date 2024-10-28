@@ -131,7 +131,12 @@
     }
   }
 
-    onMount(async () => {
+    $:if(params.company_url) {
+        console.log(123);
+        init();
+    }
+
+    const init = async () => {
         document.getElementsByTagName('body')[0].id = 'pageLogin';
         const result = await initLogin(params.company_url);
         if(result.response_code === 200) {
@@ -153,7 +158,8 @@
             user.id = 'kick9999',
             user.pwd = '12345'
         }
-    });
+    }
+
     onDestroy(() => {
         document.getElementsByTagName('body')[0].id = '';
     });
