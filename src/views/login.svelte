@@ -96,7 +96,7 @@
                 refresh_token:result.refresh_token
             });
             push('/program');
-        } else if (result.response_code === 400) {
+        } else if (result.response_code === 430) {
             // 입력하신 아이디 또는 비밀번호가 일치하지 않습니다.
             alert(result.msg);
         } else if (result.response_code === 210) {
