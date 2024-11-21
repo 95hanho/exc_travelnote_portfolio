@@ -1,6 +1,5 @@
 <script>
 	import { link } from 'svelte-spa-router';
-  import image1 from '~/assets/images/travelnote_intro.png'
 	import { company } from '../store/login';
 	import { getProgramImage } from '../compositions/common';
 

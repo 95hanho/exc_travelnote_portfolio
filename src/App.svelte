@@ -7,7 +7,7 @@
 	import { cookies } from './cookie.js';
   import Header from './components/header.svelte';
   import Modal from './components/modal.svelte';
-  import './assets/js/init';
+  // import '/template/js/init.js';
 
 
   if(loginStore.getRtoken()) {

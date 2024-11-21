@@ -6,7 +6,7 @@ import path from "path";
 export default defineConfig({
 	plugins: [svelte()],
 	build: {
-		copyPublicDir: false,
+		// copyPublicDir: false,
 	},
 	server: {
 		proxy: {

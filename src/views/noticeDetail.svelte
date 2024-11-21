@@ -4,7 +4,6 @@
     import { onDestroy, onMount } from "svelte";
     import { initNoticeDetail } from '../compositions/notice';
     import Loding from "../components/loding.svelte";
-    import exampleImage from '~/assets/images/intro_background.jpg';
 
     export let params = {};
 
