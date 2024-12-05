@@ -16,8 +16,8 @@
 
   // 로그인 파라미터
   const user = {
-    id:'',
-    pwd:'',
+    id:'test',
+    pwd:'1234',
   }
   // test : kick9999 / 12345
   // test2 : kick8888 / 
@@ -132,7 +132,6 @@
   }
 
     $:if(params.company_url) {
-        console.log(123);
         init();
     }
 

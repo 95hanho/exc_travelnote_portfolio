@@ -11,7 +11,8 @@ export default defineConfig({
 	server: {
 		proxy: {
 			"/api": {
-				target: "https://travelnote.exc.co.kr",
+				// target: "https://travelnote.exc.co.kr",
+				target: "http://localhost:9369/",
 				changeOrigin: true,
 			},
 		},
