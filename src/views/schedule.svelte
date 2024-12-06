@@ -22,6 +22,7 @@
         list_title = data.list_title;
         data.list.map((v) => {
             const date = v.sc_date_build.replaceAll('-', '/');
+            console.log(date);
             dateList.push(date);
             scheduleObj[date] = v.html_raw;
         });

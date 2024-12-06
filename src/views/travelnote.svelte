@@ -20,6 +20,7 @@
             if(data.response_code === 200) {
                 weekCount = data.list.length;
                 weekList = data.list;
+
             }
             return data;
         })
@@ -56,7 +57,7 @@
                         <a use:link href={`/travelnote/${program.week}/${program.lecture_idx}`}>
                             <div class="shadow-box">
                                 <div class="mynote-item_top">
-                                    <strong class="item_label date">{program.program_sub_title}</strong>
+                                    <strong class="item_label date">{program.sc_date.substring(5).replace(/-/g, '/')}</strong>
                                     <p class="item_tit">{program.program_title}</p>
                                 </div>
                                 <div class="mynote-item_body">

@@ -44,6 +44,7 @@
 
     const initResult = initTravelWrite(params.id);
     initResult.then((data) => {
+        console.log(data);
         if(data.response_code === 200) {
             program_title = data.program_title;
             program_sub_title = data.program_sub_title;
@@ -93,7 +94,7 @@
             {:else}
             <p class="page_top_msg type_blue">
                 <i class="ico_comm ico_note3"></i>
-                {program_sub_title}.  {program_title}
+                {program_sub_title.substring(5).replace(/-/g, '/')}.  {program_title}
             </p>
     
             <div class="mynote-write_wrap">
