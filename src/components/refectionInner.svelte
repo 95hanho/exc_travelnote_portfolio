@@ -9,8 +9,8 @@
         const date = new Date(datetime);
 
         return {
-        date:date.toString().substring(0, 3).toUpperCase(),
-        day:date.toString().substring(8, 10)
+            date:date.toString().substring(0, 3).toUpperCase(),
+            day:date.toString().substring(8, 10)
         }
     }
 </script>
